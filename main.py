@@ -1,5 +1,6 @@
 from flask import Flask
 from flask import render_template
+import pandas as pd
 
 app = Flask("__name__")
 
@@ -8,9 +9,13 @@ def home():
     return render_template("home.html")
 
 @app.route("/api/v1/<word>/")
+
 def about(word):
-    result = word.upper()
-    return {"word":word, "Definition":result}
+
+    df = pd.read_csv("dictionary.csv")
+    result = df.loc[df['word'].str.lower() == word.lower() , 'definition' ]
+
+    return {"word":word, "Definition":result.squeeze().splitlines()}
 
 
 if __name__ == "__main__":
