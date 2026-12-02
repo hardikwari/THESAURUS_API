@@ -3,6 +3,7 @@ from flask import render_template
 import pandas as pd
 
 app = Flask("__name__")
+df = pd.read_csv("dictionary.csv")
 
 @app.route("/")
 def home():
@@ -12,9 +13,7 @@ def home():
 
 def about(word):
 
-    df = pd.read_csv("dictionary.csv")
     result = df.loc[df['word'].str.lower() == word.lower() , 'definition' ]
-
     return {"word":word, "Definition":result.squeeze().splitlines()}
 
 
